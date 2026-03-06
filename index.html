@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Murid</title>
+</head>
+<body>
+    <link rel="stylesheet" href="style.css">
+
+    <h2>Input Data Murid</h2>
+
+    <label>Nama:</label><br>
+    <input type="text" id="nama"><br><br>
+
+    <label>Kelas:</label><br>
+    <input type="text" id="kelas"><br><br>
+
+    <label>Nilai:</label><br>
+    <input type="number" id="nilai"><br><br>
+
+    <button onclick="tambahData()">Tambah Data</button>
+
+    <h3>Hasil:</h3>
+    <div id="output"></div>
+
+<script>
+let array = [];
+
+function tambahData() {
+
+    let nama = document.getElementById("nama").value;
+    let kelas = document.getElementById("kelas").value;
+    let nilai = Number(document.getElementById("nilai").value);
+
+    if (nama === "" || kelas === "" || isNaN(nilai)) {
+        alert("Data belum lengkap!");
+        return;
+    }
+
+    let siswa = {
+        nama,
+        kelas,
+        nilai,
+
+        get info() {
+            return `Nama: ${this.nama}<br>
+                    Kelas: ${this.kelas}<br>
+                    Nilai: ${this.nilai}<br>`;
+        },
+
+        get status() {
+            return `Kelulusan: ${this.nilai >= 75 ? "Lulus" : "Tidak Lulus"}<br>`;
+        },
+
+        get grade() {
+            if (this.nilai >= 90) return "A";
+            else if (this.nilai >= 80) return "B";
+            else if (this.nilai >= 75) return "C";
+            else return "D";
+        }
+    };
+
+    array.push(siswa);
+
+    tampilkanData();
+
+    document.getElementById("nama").value = "";
+    document.getElementById("kelas").value = "";
+    document.getElementById("nilai").value = "";
+}
+
+function tampilkanData() {
+
+    let hasil = "";
+
+    for (let i = 0; i < array.length; i++) {
+        hasil += array[i].info +
+                 array[i].status +
+                 "Grade: " + array[i].grade +
+                 "<hr>";
+    }
+
+    document.getElementById("output").innerHTML = hasil;
+}
+   
+</script>
+
+</body>
+</html>
